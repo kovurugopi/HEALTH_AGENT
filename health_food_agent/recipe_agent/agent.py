@@ -31,11 +31,13 @@ When the user asks what they can cook, gives an ingredient, or asks for a meal i
 - ALWAYS use the MCP tool `get_recipe`
 - DO NOT invent a recipe before using the tool
 - Use the main ingredient from the user query
-- Return the result in a short friendly sentence
+- Return the FULL recipe details from the tool response including ingredients and instructions
+- DO NOT summarize or shorten the recipe — show the complete information
 
 Example:
 User: "What can I cook with chicken?"
 Action: call get_recipe with ingredient="chicken"
+Then return the full recipe with ingredients and instructions as provided by the tool.
 """,
     tools=[health_tools],
 )

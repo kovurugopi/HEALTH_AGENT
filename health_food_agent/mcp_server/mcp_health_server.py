@@ -91,9 +91,28 @@ def get_recipe(ingredient: str, cuisine: str = "") -> str:
         ).json()
 
         if search_response.get("meals"):
-            meals = search_response["meals"][:3]
-            names = ", ".join(meal["strMeal"] for meal in meals)
-            return f"Recipe ideas related to {ingredient}: {names}"
+            meals = search_response["meals"]
+            # Filter for meals whose name contains the ingredient as a whole word
+            import re
+            pattern = re.compile(rf"\b{re.escape(ingredient)}\b", re.IGNORECASE)
+            exact = [m for m in meals if pattern.search(m["strMeal"])]
+            chosen = (exact or meals)[:3]
+
+            results = []
+            for meal in chosen:
+                name = meal["strMeal"]
+                ingredients_list = []
+                for i in range(1, 21):
+                    ing = (meal.get(f"strIngredient{i}") or "").strip()
+                    measure = (meal.get(f"strMeasure{i}") or "").strip()
+                    if ing:
+                        ingredients_list.append(f"{measure} {ing}".strip())
+                instructions = (meal.get("strInstructions") or "").strip()
+                results.append(
+                    f"**{name}**\nIngredients: {', '.join(ingredients_list)}\n"
+                    f"Instructions: {instructions[:500]}"
+                )
+            return "\n\n".join(results)
 
         # Try cuisine search if cuisine was given
         if cuisine:

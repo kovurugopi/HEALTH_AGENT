@@ -1,7 +1,18 @@
-# Environment variables (contains secrets!)
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.cert
+*.p12
+*.pfx
+secrets/
+credentials/
+*.credentials
+*.secret
+service-account*.json
+*-keyfile.json
 
 # Python
 __pycache__/
